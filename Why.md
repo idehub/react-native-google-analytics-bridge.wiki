@@ -4,7 +4,7 @@ The key difference with the native bridge is that you get a lot of the metadata 
 You will only have to send in a few parameteres when tracking, e.g:
 ```javascript
 import { GoogleAnalyticsTracker } from 'react-native-google-analytics-bridge';
-let tracker = new GoogleAnalytics('UA-12345-1');
+let tracker = new GoogleAnalyticsTracker('UA-12345-1');
 
 tracker.trackScreenView('Home');
 tracker.trackEvent('testcategory', 'testaction');
