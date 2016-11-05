@@ -1,0 +1,7 @@
+- [ ] Ecommerce: checkout process
+- [ ] Ecommerce: impressions
+- [ ] Campaigns
+- [x] Support for A/B testing
+- [x] dryRun flag
+- [x] Simple ecommerce
+- [x] Make the library more configureable
