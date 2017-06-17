@@ -3,7 +3,7 @@
 1. `npm install --save react-native-google-analytics-bridge`
 2. In XCode, right-click the Libraries folder under your project ➜ `Add Files to <your project>`.
 3. Go to `node_modules` ➜ `react-native-google-analytics-bridge` ➜ `ios` ➜ `RCTGoogleAnalyticsBridge` and add the `RCTGoogleAnalyticsBridge.xcodeproj` file.
-4. Go to your apps project settings ➜ "Build Phases" ➜ "Link Binary With Libraries" and add `libRCTGoogleAnalyticsBridge.a` from the linked project in the `node_modules/react-native-google-analytics-bridge/ios` path.
+4. Go to your apps project settings ➜ "Build Phases" ➜ "Link Binary With Libraries" and add `libRCTGoogleAnalyticsBridge.a` from the linked project.
 5. Next you will have to link a few more SDK framework/libraries which are required by GA (if you do not already have them linked.) Go to your project settings (root folder on the left pane) ➜ "Build Phases" ➜ "Link Binary With Libraries" then click the `+` and add the following:
 
      1. CoreData.framework
