@@ -1,6 +1,6 @@
 - [ ] Ecommerce: checkout process
 - [ ] Ecommerce: impressions
-- [ ] Campaigns
+- [x] Campaigns (set url)
 - [x] Support for A/B testing
 - [x] dryRun flag
 - [x] Simple ecommerce
