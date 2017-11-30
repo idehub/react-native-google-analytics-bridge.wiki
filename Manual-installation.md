@@ -14,6 +14,7 @@
 6. **Optional step**: If you plan on using the advertising identifier (IDFA), then you need to do two things:
     1. Add AdSupport.framework under "Link Binary With Libraries". (As with the other frameworks in step 5).
     2. Go to Xcode ➜ `Libraries` ➜ `RCTGoogleAnalyticsBridge.xcodeproj` ➜ right-click `google-analytics-lib`. Here you need to `Add files to ..`, and add `libAdIdAccess.a` from the `google-analytics-lib` directory. This directory is located in the same `node_modules` path as in step 3.
+    3. (Optional): In order to avoid having to re-add `libAdIDAccess.a` each time you install dependencies, consider patching the `react-native-google-analytics-bridge` dependency to add this automatically for you: https://blog.novanet.no/easier-react-native-upgrade-with-patch-package/
 
 ## Prerequisites for Android
 Make sure you have the following SDK packages installed in the Android SDK Manager:
