@@ -1,4 +1,4 @@
-If you are facing the following issues - [#207](https://github.com/idehub/react-native-google-analytics-bridge/issues/207), [https://github.com/idehub/react-native-google-analytics-bridge/issues/238](#238) gradle issue, Failed resolution of: Lcom/google/android/gms/internal/zzjb, Google Play Services Dependency Issues, DexArchiveMergerException unable to merge dex, android crash, unable-to-merge-dex-after-upgrading-android-studio-3-0.
+If you are facing the following issues - [#207](https://github.com/idehub/react-native-google-analytics-bridge/issues/207), [https://github.com/idehub/react-native-google-analytics-bridge/issues/238](#238), gradle issue, Failed resolution of: Lcom/google/android/gms/internal/zzjb, Google Play Services Dependency Issues, DexArchiveMergerException unable to merge dex, android crash, unable-to-merge-dex-after-upgrading-android-studio-3-0.
 
 **Updated the following:**
 
