@@ -2,7 +2,7 @@ If you are facing the following issues - [#207](https://github.com/idehub/react-
 
 **Please do the following steps** -
 
-*Updated the following:*
+*Update the following:*
 
 - Android Studio - 3.1.1
 - classpath 'com.android.tools.build:gradle: - 3.1.1 (project/app/build)
@@ -11,7 +11,7 @@ If you are facing the following issues - [#207](https://github.com/idehub/react-
 - compile 'com.android.support:appcompat-v7:27.0.3'
 
 
-*Added the following lines:*
+*Add the following lines:*
 
 - googlePlayServicesVersion=12.0.1 (at gradle.properties)
 
