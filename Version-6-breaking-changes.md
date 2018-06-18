@@ -3,8 +3,6 @@
 The problem with the old API surface is that there were a lot of very specific functions which are trying to do multiple things at the same time. [**Important**: You might have to migrate to new API](#migrating-to-new-api)
 
 As of version 6, these functions have been removed:
-* `trackEvent(category, action, optionalValues)` (**Important**: function still exists, but signature has changed)
-* `trackTiming(category, value, optionalValues)` (**Important**: function still exists, but signature has changed)
 * `createNewSession(screenName)`
 * `trackPurchaseEvent(product, transaction, eventCategory, eventAction)`
 * `trackMultiProductsPurchaseEvent(products, transaction, eventCategory, eventAction)`
@@ -13,13 +11,15 @@ As of version 6, these functions have been removed:
 * `trackEventWithCustomDimensionValues(category, action, optionalValues, dimensionIndexValueDict)`
 * `trackEventWithCustomDimensionAndMetricValues(category, action, optionalValues, dimensionIndexValueDict)`
 
-These have been replaced by extending the other track functions to instead take an extra `HitPayload` parameter:
+These have been replaced by extending the other track functions to instead take an optional `HitPayload` parameter:
 
 * `trackScreenView(screenName, payload)`
-* `trackEvent(category, action, payload, label, value)` - Note that `trackEvent` no longer takes an `optionalValues` object, they have been split into own parameters
-* `trackTiming(category, interval, payload, name, label)` - Note that `trackTiming` no longer takes an `optionalValues` object, they have been split into own parameters
+* `trackEvent(category, action, eventMetadata, payload)`
+* `trackTiming(category, interval, timingMetadata, payload)`
 * `trackException(error, fatal, payload)`
 * `trackSocialInteraction(network, action, targetUrl, payload)`
+
+These functions are backwards-compatible with the old API; the only change is that they also accept an optional `payload` parameter.
 
 The available `HitPayload` parameters are:
 
@@ -39,47 +39,15 @@ With this release, we also have support for a lot more enhanced ecommerce scenar
 
 ## Migrating to new API
 
-### trackEvent(category, action, optionalValues)
-The `optionalValues` parameter has been split into their own parameters. Additionally, a `payload` parameter has been added. The new signature is `trackEvent(category, action, payload, label, value)`.
-
-Where before you would do:
-```js
-tracker.trackEvent("testcategory", "testaction", {
-  label: "v1.0.3",
-  value: 22
-});
-```
-
-The new way of sending events with `label` and `value` is:
-```js
-tracker.trackEvent("AppVersionButton", "Click", null, "v1.0.3", 22 });
-```
-
-### trackTiming(category, value, optionalValues)
-The `optionalValues` parameter has been split into their own parameters. Additionally, a `payload` parameter has been added. The new signature is `trackTiming(category, interval, payload, name, label)`.
-
-Where before you would do:
-```js
-tracker.trackTiming("testcategory", 13000, {
-  name: "loadList",
-  label: "v1.0.3"
-});
-```
-
-The new way of sending events with `name` and `label` is:
-```js
-tracker.trackTiming("testcategory", 2000, null, "LoadList", "v1.0.3");
-```
-
 ### `createNewSession(screenName)`
 You do not have to start a session with a screen view anymore. You can also do it with an event:
 ```js
 const payload = { session: "start" };
-tracker.trackEvent("User", "Login", payload);
+tracker.trackEvent("User", "Login", null, payload);
 // or with a screen view if you like:
 tracker.trackScreenView("Home", payload);
 // ending a session:
-tracker.trackEvent("User", "Logout", { session: "end" });
+tracker.trackEvent("User", "Logout", null, { session: "end" });
 ```
 
 ### `trackPurchaseEvent(product, transaction, eventCategory, eventAction)`
@@ -112,7 +80,7 @@ const productAction = {
   action: 7 // Purchase action, see ProductActionEnum
 }
 const payload = { products: [ product ], productAction: productAction }
-tracker.trackEvent("FinalizeOrderButton", "Click", payload);
+tracker.trackEvent("FinalizeOrderButton", "Click", null, payload);
 ```
 
 As you can tell, the payload takes an array of `Product` (even if there is only one product), so this also covers `trackMultiProductsPurchaseEvent`. See section below how to track custom dimensions as well (as in `trackMultiProductsPurchaseEventWithCustomDimensionValues`).
@@ -143,7 +111,7 @@ const customMetrics = { 1: 2389, 4: 15000 };
 const payload = { customDimensions, customMetrics };
 tracker.trackScreenView("Home", payload);
 // or with event:
-tracker.trackEvent("DetailsButton", "Click", payload);
+tracker.trackEvent("DetailsButton", "Click", null, payload);
 ```
 
 If you want to combine dimensions/metrics and ecommerce, just put it in the same payload:
