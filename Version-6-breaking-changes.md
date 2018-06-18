@@ -1,6 +1,6 @@
 ## Simplified API
 
-The problem with the old API surface is that there were a lot of very specific functions which are trying to do multiple things at the same time. [**Important**: You might have to migrate to new API](#migrating-to-new-API)
+The problem with the old API surface is that there were a lot of very specific functions which are trying to do multiple things at the same time. [**Important**: You might have to migrate to new API](#migrating-to-new-api)
 
 As of version 6, these functions have been removed:
 * `trackEvent(category, action, optionalValues)` (**Important**: function still exists, but signature has changed)
