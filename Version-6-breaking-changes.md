@@ -39,6 +39,8 @@ With this release, we also have support for a lot more enhanced ecommerce scenar
 
 ## Migrating to new API
 
+The following shows how to migrate from certain functions which have been removed from the API:
+
 ### `createNewSession(screenName)`
 You do not have to start a session with a screen view anymore. You can also do it with an event:
 ```js
