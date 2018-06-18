@@ -39,6 +39,38 @@ With this release, we also have support for a lot more enhanced ecommerce scenar
 
 ## Migrating to new API
 
+### trackEvent(category, action, optionalValues)
+The `optionalValues` parameter has been split into their own parameters. Additionally, a `payload` parameter has been added. The new signature is `trackEvent(category, action, payload, label, value)`.
+
+Where before you would do:
+```js
+tracker.trackEvent("testcategory", "testaction", {
+  label: "v1.0.3",
+  value: 22
+});
+```
+
+The new way of sending events with `label` and `value` is:
+```js
+tracker.trackEvent("AppVersionButton", "Click", null, "v1.0.3", 22 });
+```
+
+### trackTiming(category, value, optionalValues)
+The `optionalValues` parameter has been split into their own parameters. Additionally, a `payload` parameter has been added. The new signature is `trackTiming(category, interval, payload, name, label)`.
+
+Where before you would do:
+```js
+tracker.trackTiming("testcategory", 13000, {
+  name: "loadList",
+  label: "v1.0.3"
+});
+```
+
+The new way of sending events with `name` and `label` is:
+```js
+tracker.trackTiming("testcategory", 2000, null, "LoadList", "v1.0.3");
+```
+
 ### `createNewSession(screenName)`
 You do not have to start a session with a screen view anymore. You can also do it with an event:
 ```js
