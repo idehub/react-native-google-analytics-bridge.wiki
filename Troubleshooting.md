@@ -6,6 +6,8 @@ You can specify `googlePlayServicesVersion` in "android/gradle.properties". Othe
 e.g.
 `googlePlayServicesVersion=11.8.0`
 
+See [this wiki post](https://github.com/idehub/react-native-google-analytics-bridge/wiki/Android-build-problems) for more info on handling conflicting versions.
+
 ## Problems with tracking? Visitors not showing up?
 
 This is **NOT** (_normally_) an error with this library. Please read [this guide on how to set up your Google Analytics account/property](https://github.com/idehub/react-native-google-analytics-bridge/wiki/Creating-a-Google-Analytics-property-for-mobile-analytics) for mobile analytics.
